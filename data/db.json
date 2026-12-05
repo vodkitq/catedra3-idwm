@@ -1,0 +1,287 @@
+{
+  "specialties": [
+    {
+      "id": "esp-medicina-general",
+      "name": "Medicina General",
+      "shortDescription": "Evaluación integral, controles preventivos y orientación clínica inicial.",
+      "icon": "medkit-outline"
+    },
+    {
+      "id": "esp-pediatria",
+      "name": "Pediatría",
+      "shortDescription": "Seguimiento del crecimiento, control niño sano y atención infantil.",
+      "icon": "happy-outline"
+    },
+    {
+      "id": "esp-dermatologia",
+      "name": "Dermatología",
+      "shortDescription": "Diagnóstico y tratamiento clínico de afecciones de la piel, cabello y uñas.",
+      "icon": "sparkles-outline"
+    },
+    {
+      "id": "esp-traumatologia",
+      "name": "Traumatología",
+      "shortDescription": "Manejo de lesiones osteomusculares, articulaciones y rehabilitación deportiva.",
+      "icon": "bandage-outline"
+    },
+    {
+      "id": "esp-cardiologia",
+      "name": "Cardiología",
+      "shortDescription": "Prevención cardiovascular, evaluación de hipertensión y control especializado.",
+      "icon": "heart-outline"
+    }
+  ],
+  "professionals": [
+    {
+      "id": "prof-medicina-1",
+      "fullName": "Dra. Camila Rojas Navarro",
+      "specialtyId": "esp-medicina-general",
+      "specialtyName": "Medicina General",
+      "description": "Médica cirujana con enfoque en medicina preventiva, control de enfermedades crónicas y orientación familiar.",
+      "consultationFee": 28000,
+      "avatarKey": "prof-medicina-1",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-medicina-2",
+      "fullName": "Dr. Sebastián Morales Vega",
+      "specialtyId": "esp-medicina-general",
+      "specialtyName": "Medicina General",
+      "description": "Médico general orientado al diagnóstico oportuno, chequeos anuales y manejo ambulatorio integral.",
+      "consultationFee": 26000,
+      "avatarKey": "prof-medicina-2",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-15",
+        "2026-12-16"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-pediatria-1",
+      "fullName": "Dra. Francisca Araya Pinto",
+      "specialtyId": "esp-pediatria",
+      "specialtyName": "Pediatría",
+      "description": "Especialista en control infantil, nutrición pediátrica y seguimiento del desarrollo temprano.",
+      "consultationFee": 32000,
+      "avatarKey": "prof-pediatria-1",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-16"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-pediatria-2",
+      "fullName": "Dr. Matías Contreras Silva",
+      "specialtyId": "esp-pediatria",
+      "specialtyName": "Pediatría",
+      "description": "Pediatra dedicado a cuadros respiratorios infantiles, vacunación y acompañamiento escolar.",
+      "consultationFee": 30000,
+      "avatarKey": "prof-pediatria-2",
+      "availableDays": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-17"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-dermatologia-1",
+      "fullName": "Dra. Valentina Fuentes Lagos",
+      "specialtyId": "esp-dermatologia",
+      "specialtyName": "Dermatología",
+      "description": "Dermatóloga clínica enfocada en fotoprotección, dermatitis, evaluación de lunares y cuidado cutáneo.",
+      "consultationFee": 42000,
+      "avatarKey": "prof-dermatologia-1",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-15",
+        "2026-12-17"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-dermatologia-2",
+      "fullName": "Dr. Ignacio Herrera Castro",
+      "specialtyId": "esp-dermatologia",
+      "specialtyName": "Dermatología",
+      "description": "Especialista en dermatología general, acné adulto, alopecia y procedimientos dermatológicos menores.",
+      "consultationFee": 39000,
+      "avatarKey": "prof-dermatologia-2",
+      "availableDays": [
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-traumatologia-1",
+      "fullName": "Dr. Rodrigo Espinoza Díaz",
+      "specialtyId": "esp-traumatologia",
+      "specialtyName": "Traumatología",
+      "description": "Traumatólogo especializado en rodilla, hombro, lesiones deportivas y seguimiento postoperatorio.",
+      "consultationFee": 45000,
+      "avatarKey": "prof-traumatologia-1",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-18"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-traumatologia-2",
+      "fullName": "Dra. Javiera Tapia Muñoz",
+      "specialtyId": "esp-traumatologia",
+      "specialtyName": "Traumatología",
+      "description": "Especialista en columna, ergonomía laboral y recuperación funcional de extremidades superiores.",
+      "consultationFee": 43000,
+      "avatarKey": "prof-traumatologia-2",
+      "availableDays": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-18"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-cardiologia-1",
+      "fullName": "Dr. Cristián Valenzuela Soto",
+      "specialtyId": "esp-cardiologia",
+      "specialtyName": "Cardiología",
+      "description": "Cardiólogo clínico con experiencia en hipertensión arterial, prevención de riesgo y evaluación deportiva.",
+      "consultationFee": 48000,
+      "avatarKey": "prof-cardiologia-1",
+      "availableDays": [
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-15",
+        "2026-12-17"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    },
+    {
+      "id": "prof-cardiologia-2",
+      "fullName": "Dra. Paula Riquelme Flores",
+      "specialtyId": "esp-cardiologia",
+      "specialtyName": "Cardiología",
+      "description": "Especialista en cardiología preventiva, arritmias ambulatorias y control cardiovascular integral.",
+      "consultationFee": 46000,
+      "avatarKey": "prof-cardiologia-2",
+      "availableDays": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-14",
+        "2026-12-16",
+        "2026-12-18"
+      ],
+      "availableSlots": [
+        "09:00",
+        "09:30",
+        "10:30",
+        "11:30",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    }
+  ],
+  "appointments": []
+}
