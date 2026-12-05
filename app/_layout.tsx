@@ -1,10 +1,18 @@
+import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useMedicalStore } from '@/store/useMedicalStore';
 import { colors, typography } from '@/theme/tokens';
 
 export default function RootLayout() {
+  const hydrate = useMedicalStore((state) => state.hydrate);
+
+  useEffect(() => {
+    void hydrate();
+  }, [hydrate]);
+
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
