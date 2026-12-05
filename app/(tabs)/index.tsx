@@ -40,9 +40,16 @@ export default function HomeScreen() {
                 styles.shortcutCard,
                 pressed && styles.shortcutCardPressed,
               ]}
-              onPress={() => router.push('/(tabs)/especialidades')}
+              onPress={() =>
+                router.push({
+                  pathname: '/(tabs)/especialidades',
+                  params: { specialtyId: 'todas' },
+                })
+              }
               accessibilityRole="button"
               accessibilityLabel="Explorar especialidades y profesionales"
+              accessibilityHint="Abre el listado completo de especialidades y profesionales"
+              accessibilityState={{ disabled: false }}
             >
               <View style={[styles.shortcutIconBox, styles.primaryIconBox]}>
                 <Ionicons name="grid-outline" size={22} color={colors.primary} />
@@ -113,9 +120,16 @@ export default function HomeScreen() {
                 styles.primaryButton,
                 pressed && styles.primaryButtonPressed,
               ]}
-              onPress={() => router.push('/(tabs)/especialidades')}
+              onPress={() =>
+                router.push({
+                  pathname: '/(tabs)/especialidades',
+                  params: { specialtyId: 'todas' },
+                })
+              }
               accessibilityRole="button"
               accessibilityLabel="Ver especialidades disponibles"
+              accessibilityHint="Abre el directorio de especialidades y profesionales disponibles"
+              accessibilityState={{ disabled: false }}
             >
               <Text style={styles.primaryButtonText}>
                 Ver especialidades disponibles
