@@ -201,8 +201,17 @@ export default function EspecialidadesScreen() {
   if (!isHydrated || isLoading) {
     return (
       <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
+        <View
+          style={styles.loadingContainer}
+          accessibilityLiveRegion="polite"
+          accessibilityState={{ busy: true }}
+        >
+          <ActivityIndicator
+            size="large"
+            color={colors.primary}
+            accessible={false}
+            importantForAccessibility="no"
+          />
           <Text style={styles.loadingText}>
             Cargando especialidades y profesionales...
           </Text>
@@ -290,6 +299,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   resultsCount: {
@@ -299,6 +309,7 @@ const styles = StyleSheet.create({
   },
   clearFiltersButton: {
     minHeight: layout.minTouchTarget,
+    minWidth: layout.minTouchTarget,
     paddingHorizontal: spacing.sm,
     borderRadius: radius.sm,
     alignItems: 'center',

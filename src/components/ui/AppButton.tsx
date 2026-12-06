@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/theme/tokens';
+import { colors, layout, radius, spacing, typography } from '@/theme/tokens';
 
 export type AppButtonVariant =
   | 'primary'
@@ -79,18 +79,35 @@ export function AppButton({
       ]}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={contentColor} />
+        <ActivityIndicator
+          size="small"
+          color={contentColor}
+          accessible={false}
+          importantForAccessibility="no"
+        />
       ) : (
         icon &&
         iconPosition === 'left' && (
-          <Ionicons name={icon} size={18} color={contentColor} />
+          <Ionicons
+            name={icon}
+            size={18}
+            color={contentColor}
+            accessible={false}
+            importantForAccessibility="no"
+          />
         )
       )}
       <Text style={[styles.label, { color: contentColor }]} numberOfLines={1}>
         {label}
       </Text>
       {!loading && icon && iconPosition === 'right' && (
-        <Ionicons name={icon} size={18} color={contentColor} />
+        <Ionicons
+          name={icon}
+          size={18}
+          color={contentColor}
+          accessible={false}
+          importantForAccessibility="no"
+        />
       )}
     </Pressable>
   );
@@ -99,6 +116,7 @@ export function AppButton({
 const styles = StyleSheet.create({
   base: {
     minHeight: 48,
+    minWidth: layout.minTouchTarget,
     borderRadius: radius.sm,
     borderWidth: 1,
     paddingHorizontal: spacing.md,
@@ -117,6 +135,7 @@ const styles = StyleSheet.create({
   label: {
     ...typography.bodyMedium,
     fontWeight: '600',
+    flexShrink: 1,
   },
 });
 

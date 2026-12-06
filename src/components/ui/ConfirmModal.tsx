@@ -70,21 +70,30 @@ export function ConfirmModal({
           accessibilityRole="button"
           accessibilityLabel="Cerrar ventana de confirmación"
           accessibilityHint="Cancela la acción y cierra el diálogo"
+          accessibilityState={{ disabled: isLoading }}
         />
 
         <View
           testID={testID}
           style={styles.dialog}
-          accessible
           accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
         >
           <View
+            accessible={false}
+            importantForAccessibility="no-hide-descendants"
             style={[
               styles.iconCircle,
               isDanger ? styles.iconCircleDanger : styles.iconCirclePrimary,
             ]}
           >
-            <Ionicons name={resolvedIcon} size={26} color={iconColor} />
+            <Ionicons
+              name={resolvedIcon}
+              size={26}
+              color={iconColor}
+              accessible={false}
+              importantForAccessibility="no"
+            />
           </View>
 
           <Text style={styles.title} accessibilityRole="header">

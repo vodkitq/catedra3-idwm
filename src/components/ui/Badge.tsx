@@ -56,7 +56,15 @@ export function Badge({
       accessibilityLabel={accessibilityLabel ?? label}
       style={[styles.base, variantContainerStyles[variant], style]}
     >
-      {icon && <Ionicons name={icon} size={13} color={foregroundColor} />}
+      {icon && (
+        <Ionicons
+          name={icon}
+          size={13}
+          color={foregroundColor}
+          accessible={false}
+          importantForAccessibility="no"
+        />
+      )}
       <Text style={[styles.label, { color: foregroundColor }]} numberOfLines={1}>
         {label}
       </Text>
@@ -67,6 +75,7 @@ export function Badge({
 const styles = StyleSheet.create({
   base: {
     alignSelf: 'flex-start',
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xxs,
@@ -78,6 +87,7 @@ const styles = StyleSheet.create({
   label: {
     ...typography.caption,
     fontWeight: '600',
+    flexShrink: 1,
   },
 });
 

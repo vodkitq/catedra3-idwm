@@ -117,6 +117,8 @@ export function FormField({
             name="alert-circle-outline"
             size={16}
             color={colors.error}
+            accessible={false}
+            importantForAccessibility="no"
           />
           <Text style={styles.errorText}>{error}</Text>
         </View>
