@@ -80,6 +80,8 @@ export function FeedbackBanner({
         size={22}
         color={config.accentColor}
         style={styles.icon}
+        accessible={false}
+        importantForAccessibility="no"
       />
       <View style={styles.content}>
         {title && (
@@ -101,7 +103,13 @@ export function FeedbackBanner({
             pressed && styles.dismissButtonPressed,
           ]}
         >
-          <Ionicons name="close" size={18} color={config.accentColor} />
+          <Ionicons
+            name="close"
+            size={18}
+            color={config.accentColor}
+            accessible={false}
+            importantForAccessibility="no"
+          />
         </Pressable>
       )}
     </View>

@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandHeader } from '@/components/medical/BrandHeader';
 import { AppButton } from '@/components/ui/AppButton';
 import { Badge } from '@/components/ui/Badge';
 import { FeedbackBanner } from '@/components/ui/FeedbackBanner';
@@ -89,28 +90,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.brandHeader}>
-          <View style={styles.brandBadge}>
-            <Ionicons
-              name="medical-outline"
-              size={16}
-              color={colors.secondary}
-            />
-            <Text style={styles.brandBadgeText}>{CLINIC_INFO.city}</Text>
-          </View>
-          <Text style={styles.clinicName} accessibilityRole="header">
-            {CLINIC_INFO.name}
-          </Text>
-          <Text style={styles.clinicSubtitle}>{CLINIC_INFO.subtitle}</Text>
-        </View>
-
-        <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>Bienvenida</Text>
-          <Text style={styles.heroTitle}>
-            Gestiona tus atenciones médicas de forma clara y sin esperas.
-          </Text>
-          <Text style={styles.heroDescription}>{CLINIC_INFO.tagline}</Text>
-        </View>
+        <BrandHeader />
 
         {error && (
           <FeedbackBanner
@@ -128,8 +108,17 @@ export default function HomeScreen() {
           </Text>
 
           {!isHydrated || isLoading ? (
-            <View style={styles.loadingCard}>
-              <ActivityIndicator size="small" color={colors.primary} />
+            <View
+              style={styles.loadingCard}
+              accessibilityLiveRegion="polite"
+              accessibilityState={{ busy: true }}
+            >
+              <ActivityIndicator
+                size="small"
+                color={colors.primary}
+                accessible={false}
+                importantForAccessibility="no"
+              />
               <Text style={styles.loadingCardText}>
                 Consultando tus próximas atenciones...
               </Text>
@@ -148,6 +137,8 @@ export default function HomeScreen() {
                     name="time-outline"
                     size={16}
                     color={colors.primary}
+                    accessible={false}
+                    importantForAccessibility="no"
                   />
                   <Text style={styles.upcomingTimeText}>
                     {nextAppointment.time} hrs
@@ -167,11 +158,17 @@ export default function HomeScreen() {
                       accessibilityLabel={`Fotografía de ${nextAppointment.professionalName}`}
                     />
                   ) : (
-                    <View style={styles.upcomingAvatarFallback}>
+                    <View
+                      style={styles.upcomingAvatarFallback}
+                      accessible={false}
+                      importantForAccessibility="no-hide-descendants"
+                    >
                       <Ionicons
                         name="person-outline"
                         size={22}
                         color={colors.primary}
+                        accessible={false}
+                        importantForAccessibility="no"
                       />
                     </View>
                   )}
@@ -180,6 +177,7 @@ export default function HomeScreen() {
                     <Badge
                       label={nextAppointment.specialtyName}
                       variant="primary"
+                      accessibilityLabel={`Especialidad ${nextAppointment.specialtyName}`}
                     />
                     <Text style={styles.upcomingProfessionalName}>
                       {nextAppointment.professionalName}
@@ -192,6 +190,8 @@ export default function HomeScreen() {
                     name="person-circle-outline"
                     size={18}
                     color={colors.textMuted}
+                    accessible={false}
+                    importantForAccessibility="no"
                   />
                   <Text style={styles.upcomingPatientText}>
                     Paciente: {nextAppointment.patientName}
@@ -210,11 +210,17 @@ export default function HomeScreen() {
             </View>
           ) : (
             <View style={styles.emptyNextCard}>
-              <View style={styles.nextAppointmentIconWrap}>
+              <View
+                style={styles.nextAppointmentIconWrap}
+                accessible={false}
+                importantForAccessibility="no-hide-descendants"
+              >
                 <Ionicons
                   name="calendar-outline"
                   size={22}
                   color={colors.primary}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
               </View>
               <Text style={styles.nextAppointmentTitle}>
@@ -263,11 +269,17 @@ export default function HomeScreen() {
               accessibilityHint="Abre el listado completo de especialidades y profesionales"
               accessibilityState={{ disabled: false }}
             >
-              <View style={[styles.shortcutIconBox, styles.primaryIconBox]}>
+              <View
+                style={[styles.shortcutIconBox, styles.primaryIconBox]}
+                accessible={false}
+                importantForAccessibility="no-hide-descendants"
+              >
                 <Ionicons
                   name="grid-outline"
                   size={22}
                   color={colors.primary}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
               </View>
               <View style={styles.shortcutTextContainer}>
@@ -281,6 +293,8 @@ export default function HomeScreen() {
                 name="chevron-forward"
                 size={20}
                 color={colors.textMuted}
+                accessible={false}
+                importantForAccessibility="no"
               />
             </Pressable>
 
@@ -295,11 +309,17 @@ export default function HomeScreen() {
               accessibilityHint="Abre la gestión de tus horas médicas confirmadas"
               accessibilityState={{ disabled: false }}
             >
-              <View style={[styles.shortcutIconBox, styles.secondaryIconBox]}>
+              <View
+                style={[styles.shortcutIconBox, styles.secondaryIconBox]}
+                accessible={false}
+                importantForAccessibility="no-hide-descendants"
+              >
                 <Ionicons
                   name="calendar-outline"
                   size={22}
                   color={colors.secondary}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
               </View>
               <View style={styles.shortcutTextContainer}>
@@ -320,6 +340,8 @@ export default function HomeScreen() {
                 name="chevron-forward"
                 size={20}
                 color={colors.textMuted}
+                accessible={false}
+                importantForAccessibility="no"
               />
             </Pressable>
           </View>
@@ -362,11 +384,17 @@ export default function HomeScreen() {
                     pressed && styles.specialtyItemPressed,
                   ]}
                 >
-                  <View style={styles.specialtyIconWrap}>
+                  <View
+                    style={styles.specialtyIconWrap}
+                    accessible={false}
+                    importantForAccessibility="no-hide-descendants"
+                  >
                     <Ionicons
                       name={specialty.icon}
                       size={20}
                       color={colors.primary}
+                      accessible={false}
+                      importantForAccessibility="no"
                     />
                   </View>
                   <View style={styles.specialtyTextBlock}>
@@ -382,6 +410,8 @@ export default function HomeScreen() {
                     name="chevron-forward"
                     size={18}
                     color={colors.textMuted}
+                    accessible={false}
+                    importantForAccessibility="no"
                   />
                 </Pressable>
               );
@@ -390,19 +420,29 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>Información del centro</Text>
+          <Text style={styles.infoTitle} accessibilityRole="header">
+            Información del centro
+          </Text>
           <View style={styles.infoRow}>
             <Ionicons
               name="location-outline"
               size={18}
               color={colors.secondary}
+              accessible={false}
+              importantForAccessibility="no"
             />
             <Text style={styles.infoText}>
               {CLINIC_INFO.address}, {CLINIC_INFO.city}
             </Text>
           </View>
           <View style={styles.infoRow}>
-            <Ionicons name="time-outline" size={18} color={colors.secondary} />
+            <Ionicons
+              name="time-outline"
+              size={18}
+              color={colors.secondary}
+              accessible={false}
+              importantForAccessibility="no"
+            />
             <View style={styles.infoScheduleBlock}>
               <Text style={styles.infoText}>
                 {CLINIC_INFO.scheduleWeekdays}
@@ -413,7 +453,13 @@ export default function HomeScreen() {
             </View>
           </View>
           <View style={styles.infoRow}>
-            <Ionicons name="call-outline" size={18} color={colors.secondary} />
+            <Ionicons
+              name="call-outline"
+              size={18}
+              color={colors.secondary}
+              accessible={false}
+              importantForAccessibility="no"
+            />
             <Text style={styles.infoText}>{CLINIC_INFO.phone}</Text>
           </View>
         </View>
@@ -435,51 +481,6 @@ const styles = StyleSheet.create({
     paddingTop: layout.screenPaddingVertical,
     paddingBottom: spacing.xxl,
     gap: layout.sectionGap,
-  },
-  brandHeader: {
-    gap: spacing.xs,
-  },
-  brandBadge: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xxs,
-    backgroundColor: colors.secondarySoft,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderRadius: radius.pill,
-  },
-  brandBadgeText: {
-    ...typography.caption,
-    color: colors.secondary,
-  },
-  clinicName: {
-    ...typography.display,
-    color: colors.primary,
-  },
-  clinicSubtitle: {
-    ...typography.body,
-    color: colors.textMuted,
-  },
-  heroCard: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    gap: spacing.xs,
-  },
-  heroEyebrow: {
-    ...typography.label,
-    color: colors.primarySoft,
-    textTransform: 'uppercase',
-  },
-  heroTitle: {
-    ...typography.title,
-    color: colors.textOnPrimary,
-  },
-  heroDescription: {
-    ...typography.body,
-    color: colors.primarySoft,
-    marginTop: spacing.xxs,
   },
   section: {
     gap: spacing.sm,

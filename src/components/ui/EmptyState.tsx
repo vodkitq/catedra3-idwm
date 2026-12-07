@@ -37,10 +37,22 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <View testID={testID} style={[styles.container, style]}>
-      <View style={styles.iconCircle}>
-        <Ionicons name={icon} size={26} color={colors.primary} />
+      <View
+        style={styles.iconCircle}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Ionicons
+          name={icon}
+          size={26}
+          color={colors.primary}
+          accessible={false}
+          importantForAccessibility="no"
+        />
       </View>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.title} accessibilityRole="header">
+        {title}
+      </Text>
       <Text style={styles.message}>{message}</Text>
       {actionLabel && onActionPress && (
         <AppButton

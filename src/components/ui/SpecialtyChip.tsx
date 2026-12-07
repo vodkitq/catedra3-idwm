@@ -47,7 +47,7 @@ export function SpecialtyChip({
           ? 'Especialidad seleccionada actualmente'
           : 'Filtra profesionales por esta especialidad')
       }
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled: false }}
       style={({ pressed }) => [
         styles.base,
         selected ? styles.selected : styles.unselected,
@@ -55,7 +55,15 @@ export function SpecialtyChip({
         style,
       ]}
     >
-      {icon && <Ionicons name={icon} size={16} color={iconColor} />}
+      {icon && (
+        <Ionicons
+          name={icon}
+          size={16}
+          color={iconColor}
+          accessible={false}
+          importantForAccessibility="no"
+        />
+      )}
       <Text
         style={[
           styles.label,
@@ -72,6 +80,7 @@ export function SpecialtyChip({
 const styles = StyleSheet.create({
   base: {
     minHeight: layout.minTouchTarget,
+    minWidth: layout.minTouchTarget,
     borderRadius: radius.pill,
     borderWidth: 1,
     paddingHorizontal: spacing.md,

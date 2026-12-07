@@ -110,6 +110,8 @@ export function ProfessionalCard({
             name="calendar-outline"
             size={16}
             color={availability.hasAvailability ? colors.success : colors.textMuted}
+            accessible={false}
+            importantForAccessibility="no"
           />
           <Text
             style={[

@@ -18,7 +18,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppButton } from '@/components/ui/AppButton';
 import { Badge } from '@/components/ui/Badge';
@@ -46,6 +46,7 @@ import { colors, layout, radius, spacing, typography } from '@/theme/tokens';
 import type { Appointment } from '@/types/medical';
 
 const MAX_NOTES_LENGTH = 300;
+const IOS_HEADER_HEIGHT = 44;
 const SHORT_WEEKDAYS: readonly string[] = [
   'Dom',
   'Lun',
@@ -98,6 +99,7 @@ function getDateChipMeta(isoDate: string): DateChipMeta {
 
 export default function ProfesionalDetailScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const rawId = Array.isArray(params.id) ? params.id[0] : params.id;
   const professionalId = typeof rawId === 'string' ? rawId.trim() : '';
@@ -303,8 +305,17 @@ export default function ProfesionalDetailScreen() {
   if (!isHydrated || isLoading) {
     return (
       <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
+        <View
+          style={styles.loadingContainer}
+          accessibilityLiveRegion="polite"
+          accessibilityState={{ busy: true }}
+        >
+          <ActivityIndicator
+            size="large"
+            color={colors.primary}
+            accessible={false}
+            importantForAccessibility="no"
+          />
           <Text style={styles.loadingText}>
             Cargando agenda del profesional...
           </Text>
@@ -369,14 +380,19 @@ export default function ProfesionalDetailScreen() {
                   <Badge
                     label={confirmedAppointment.specialtyName}
                     variant="primary"
+                    accessibilityLabel={`Especialidad ${confirmedAppointment.specialtyName}`}
                   />
                   <Badge
                     label="Confirmada"
                     variant="success"
                     icon="checkmark-circle-outline"
+                    accessibilityLabel="Estado Confirmada"
                   />
                 </View>
-                <Text style={styles.receiptProfessionalName}>
+                <Text
+                  style={styles.receiptProfessionalName}
+                  accessibilityRole="header"
+                >
                   {confirmedAppointment.professionalName}
                 </Text>
               </View>
@@ -443,17 +459,28 @@ export default function ProfesionalDetailScreen() {
     );
   }
 
+  const keyboardBehavior =
+    Platform.OS === 'ios'
+      ? 'padding'
+      : Platform.OS === 'android'
+        ? 'height'
+        : undefined;
+  const keyboardVerticalOffset =
+    Platform.OS === 'ios' ? insets.top + IOS_HEADER_HEIGHT : 0;
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={keyboardBehavior}
+        keyboardVerticalOffset={keyboardVerticalOffset}
       >
         <ScrollView
           ref={scrollViewRef}
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
         >
           {storeError && (
             <FeedbackBanner
@@ -497,6 +524,8 @@ export default function ProfesionalDetailScreen() {
                   name="cash-outline"
                   size={18}
                   color={colors.secondary}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
                 <Text style={styles.feeLabel}>Valor de la consulta</Text>
               </View>
@@ -553,7 +582,10 @@ export default function ProfesionalDetailScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`${meta.fullLabel}, ${openCount > 0 ? `${openCount} horarios disponibles` : 'sin horarios disponibles'}`}
                       accessibilityHint="Selecciona esta fecha para ver los horarios disponibles"
-                      accessibilityState={{ selected: isSelected }}
+                      accessibilityState={{
+                        selected: isSelected,
+                        disabled: false,
+                      }}
                       style={({ pressed }) => [
                         styles.dateButton,
                         isSelected && styles.dateButtonSelected,
@@ -594,7 +626,10 @@ export default function ProfesionalDetailScreen() {
             )}
 
             {selectedDate.length > 0 && (
-              <Text style={styles.selectedDateSummary}>
+              <Text
+                style={styles.selectedDateSummary}
+                accessibilityLiveRegion="polite"
+              >
                 Fecha seleccionada: {formatDateSpanish(selectedDate)}
               </Text>
             )}
@@ -609,6 +644,8 @@ export default function ProfesionalDetailScreen() {
                   name="alert-circle-outline"
                   size={16}
                   color={colors.error}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
                 <Text style={styles.inlineErrorText}>{fieldErrors.date}</Text>
               </View>
@@ -701,6 +738,8 @@ export default function ProfesionalDetailScreen() {
                   name="alert-circle-outline"
                   size={16}
                   color={colors.error}
+                  accessible={false}
+                  importantForAccessibility="no"
                 />
                 <Text style={styles.inlineErrorText}>{fieldErrors.time}</Text>
               </View>
@@ -813,6 +852,9 @@ const styles = StyleSheet.create({
   },
   loadingContainer: {
     flex: 1,
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: layout.screenPaddingHorizontal,
@@ -864,12 +906,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   feeTextGroup: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
+    flexShrink: 1,
   },
   feeLabel: {
     ...typography.bodyMedium,
@@ -1062,6 +1106,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   receiptLabel: {

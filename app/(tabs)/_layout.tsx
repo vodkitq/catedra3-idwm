@@ -49,6 +49,8 @@ export default function TabsLayout() {
               name={focused ? 'home' : 'home-outline'}
               size={size}
               color={resolveTabIconColor(color, focused)}
+              accessible={false}
+              importantForAccessibility="no"
             />
           ),
         }}
@@ -63,6 +65,8 @@ export default function TabsLayout() {
               name={focused ? 'grid' : 'grid-outline'}
               size={size}
               color={resolveTabIconColor(color, focused)}
+              accessible={false}
+              importantForAccessibility="no"
             />
           ),
         }}
@@ -77,6 +81,8 @@ export default function TabsLayout() {
               name={focused ? 'calendar' : 'calendar-outline'}
               size={size}
               color={resolveTabIconColor(color, focused)}
+              accessible={false}
+              importantForAccessibility="no"
             />
           ),
         }}

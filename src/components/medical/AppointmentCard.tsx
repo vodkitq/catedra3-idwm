@@ -63,8 +63,18 @@ export function AppointmentCard({
             accessibilityLabel={`Fotografía de ${appointment.professionalName}`}
           />
         ) : (
-          <View style={styles.avatarFallback} accessible={false}>
-            <Ionicons name="person-outline" size={24} color={colors.primary} />
+          <View
+            style={styles.avatarFallback}
+            accessible={false}
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Ionicons
+              name="person-outline"
+              size={24}
+              color={colors.primary}
+              accessible={false}
+              importantForAccessibility="no"
+            />
           </View>
         )}
 
@@ -99,11 +109,19 @@ export function AppointmentCard({
               name="calendar-outline"
               size={16}
               color={colors.primary}
+              accessible={false}
+              importantForAccessibility="no"
             />
             <Text style={styles.scheduleDate}>{formattedDate}</Text>
           </View>
           <View style={styles.scheduleRow}>
-            <Ionicons name="time-outline" size={16} color={colors.primary} />
+            <Ionicons
+              name="time-outline"
+              size={16}
+              color={colors.primary}
+              accessible={false}
+              importantForAccessibility="no"
+            />
             <Text style={styles.scheduleTime}>{appointment.time} hrs</Text>
           </View>
         </View>
@@ -255,6 +273,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   infoLabel: {

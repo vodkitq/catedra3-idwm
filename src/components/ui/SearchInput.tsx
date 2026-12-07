@@ -42,11 +42,17 @@ export function SearchInput({
         style,
       ]}
     >
-      <View style={styles.leadingIcon}>
+      <View
+        style={styles.leadingIcon}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      >
         <Ionicons
           name="search-outline"
           size={20}
           color={isFocused ? colors.primary : colors.textMuted}
+          accessible={false}
+          importantForAccessibility="no"
         />
       </View>
       <TextInput
@@ -61,8 +67,10 @@ export function SearchInput({
         autoCorrect={false}
         autoCapitalize="none"
         clearButtonMode="never"
+        accessibilityRole="search"
         accessibilityLabel={accessibilityLabel}
         accessibilityHint={accessibilityHint}
+        accessibilityState={{ disabled: false }}
         style={styles.input}
       />
       {value.length > 0 && (
@@ -77,7 +85,13 @@ export function SearchInput({
             pressed && styles.clearButtonPressed,
           ]}
         >
-          <Ionicons name="close-circle" size={20} color={colors.textMuted} />
+          <Ionicons
+            name="close-circle"
+            size={20}
+            color={colors.textMuted}
+            accessible={false}
+            importantForAccessibility="no"
+          />
         </Pressable>
       )}
     </View>

@@ -166,8 +166,17 @@ export default function MisHorasScreen() {
   if (!isHydrated || isLoading) {
     return (
       <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={colors.primary} />
+        <View
+          style={styles.loadingContainer}
+          accessibilityLiveRegion="polite"
+          accessibilityState={{ busy: true }}
+        >
+          <ActivityIndicator
+            size="large"
+            color={colors.primary}
+            accessible={false}
+            importantForAccessibility="no"
+          />
           <Text style={styles.loadingText}>Cargando tus horas médicas...</Text>
         </View>
       </SafeAreaView>
