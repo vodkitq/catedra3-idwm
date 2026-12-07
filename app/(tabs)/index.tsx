@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BrandHeader } from '@/components/medical/BrandHeader';
 import { AppButton } from '@/components/ui/AppButton';
 import { Badge } from '@/components/ui/Badge';
 import { FeedbackBanner } from '@/components/ui/FeedbackBanner';
@@ -89,30 +90,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.brandHeader}>
-          <View style={styles.brandBadge}>
-            <Ionicons
-              name="medical-outline"
-              size={16}
-              color={colors.secondary}
-              accessible={false}
-              importantForAccessibility="no"
-            />
-            <Text style={styles.brandBadgeText}>{CLINIC_INFO.city}</Text>
-          </View>
-          <Text style={styles.clinicName} accessibilityRole="header">
-            {CLINIC_INFO.name}
-          </Text>
-          <Text style={styles.clinicSubtitle}>{CLINIC_INFO.subtitle}</Text>
-        </View>
-
-        <View style={styles.heroCard}>
-          <Text style={styles.heroEyebrow}>Bienvenida</Text>
-          <Text style={styles.heroTitle}>
-            Gestiona tus atenciones médicas de forma clara y sin esperas.
-          </Text>
-          <Text style={styles.heroDescription}>{CLINIC_INFO.tagline}</Text>
-        </View>
+        <BrandHeader />
 
         {error && (
           <FeedbackBanner
@@ -503,51 +481,6 @@ const styles = StyleSheet.create({
     paddingTop: layout.screenPaddingVertical,
     paddingBottom: spacing.xxl,
     gap: layout.sectionGap,
-  },
-  brandHeader: {
-    gap: spacing.xs,
-  },
-  brandBadge: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xxs,
-    backgroundColor: colors.secondarySoft,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderRadius: radius.pill,
-  },
-  brandBadgeText: {
-    ...typography.caption,
-    color: colors.secondary,
-  },
-  clinicName: {
-    ...typography.display,
-    color: colors.primary,
-  },
-  clinicSubtitle: {
-    ...typography.body,
-    color: colors.textMuted,
-  },
-  heroCard: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    gap: spacing.xs,
-  },
-  heroEyebrow: {
-    ...typography.label,
-    color: colors.primarySoft,
-    textTransform: 'uppercase',
-  },
-  heroTitle: {
-    ...typography.title,
-    color: colors.textOnPrimary,
-  },
-  heroDescription: {
-    ...typography.body,
-    color: colors.primarySoft,
-    marginTop: spacing.xxs,
   },
   section: {
     gap: spacing.sm,
